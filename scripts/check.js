@@ -1,0 +1,1 @@
+import {readdirSync} from 'node:fs';import {spawnSync} from 'node:child_process';for(const dir of ['src','tests','supabase','scripts'])for(const f of readdirSync(dir,{recursive:true}).filter(x=>x.endsWith('.js'))){const r=spawnSync(process.execPath,['--check',`${dir}/${f}`],{stdio:'inherit'});if(r.status!==0)process.exit(1);}console.log('JavaScript syntax checks passed.');

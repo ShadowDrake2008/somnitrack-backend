@@ -1,0 +1,43 @@
+@base = http://localhost:5000
+@token = REPLACE_WITH_USER_ACCESS_TOKEN
+@id = REPLACE_WITH_CREATED_UUID
+GET {{base}}/api/health
+###
+GET {{base}}/api/preferences
+Authorization: Bearer {{token}}
+### Use completed timestamps, not future dates.
+POST {{base}}/api/sleep-logs
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{"bed_at":"2026-12-07T23:00:00+05:30","wake_at":"2026-12-08T07:00:00+05:30","quality":4,"note":"Demo"}
+###
+GET {{base}}/api/sleep-logs?page=1&limit=20&sort=newest
+Authorization: Bearer {{token}}
+###
+GET {{base}}/api/sleep-logs/{{id}}
+Authorization: Bearer {{token}}
+###
+PATCH {{base}}/api/sleep-logs/{{id}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{"quality":5}
+###
+GET {{base}}/api/trends/weekly?week_start=2026-12-07
+Authorization: Bearer {{token}}
+###
+PUT {{base}}/api/preferences
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{"target_minutes":480,"reminder_time":"22:30","timezone":"Asia/Kolkata"}
+###
+POST {{base}}/api/insights
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{"week_start":"2026-12-07"}
+###
+DELETE {{base}}/api/sleep-logs/{{id}}
+Authorization: Bearer {{token}}
